@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --color-neon-blue: #00f2ff;
+  --color-neon-pink: #ff00cc;
+  --color-neon-purple: #9400ff;
+  --color-text-main: #e0e0e0;
+  --color-text-dim: #888888;
+  --color-bg-deep: #050608;
+  --color-card-surface: rgba(18, 20, 26, 0.8);
+  
+  --font-sans: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "Courier New", monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-bg-deep text-text-main font-sans selection:bg-neon-pink/30;
+    background-image: 
+        radial-gradient(circle at 50% 50%, #1a0b2e 0%, transparent 60%),
+        linear-gradient(rgba(0, 242, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 242, 255, 0.03) 1px, transparent 1px);
+    background-size: 100% 100%, 40px 40px, 40px 40px;
+  }
+}
+
+@layer components {
+  .neon-border {
+    @apply border border-neon-blue/20 shadow-[0_0_15px_rgba(0,242,255,0.15)] transition-all duration-300;
+  }
+  
+  .neon-border-pink {
+    @apply border border-neon-pink/50 shadow-[0_0_20px_rgba(255,0,204,0.3)] transition-all duration-300;
+  }
+
+  .neon-text-blue {
+    @apply text-neon-blue drop-shadow-[0_0_8px_rgba(0,242,255,0.5)];
+  }
+
+  .neon-text-pink {
+    @apply text-neon-pink drop-shadow-[0_0_8px_rgba(255,0,204,0.5)];
+  }
+
+  .pulsate {
+    animation: pulsate 3s infinite ease-in-out;
+  }
+}
+
+@keyframes pulsate {
+  0%, 100% {
+    opacity: 1;
+    filter: drop-shadow(0 0 10px var(--color-neon-blue));
+  }
+  50% {
+    opacity: 0.8;
+    filter: drop-shadow(0 0 20px var(--color-neon-blue));
+  }
+}
+
+.scanline {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.02), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.02));
+    background-size: 100% 3px, 3px 100%;
+    pointer-events: none;
+    z-index: 100;
+}
